@@ -100,9 +100,14 @@ Windows：
 npm run pack:win64
 ```
 
-Mac：
+Mac（Intel 芯片）：
 ```bash
 npm run pack:mac-x64
+```
+
+Mac（Apple Silicon 芯片）：
+```bash
+npm run pack:mac-arm64
 ```
 
 ## 组件高级定制

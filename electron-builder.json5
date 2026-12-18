@@ -14,7 +14,7 @@
     "!node_modules"
   ],
   "mac": {
-    "artifactName": "${productName}_${version}.${ext}",
+    "artifactName": "${productName}_${version}_${arch}.${ext}",
     "extraFiles": [
       {
         "from": "node_modules/trtc-electron-sdk/build/Release/${arch}/trtc_electron_sdk.node",

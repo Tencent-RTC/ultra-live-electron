@@ -108,7 +108,21 @@ app.on('window-all-closed', () => {
 });
 
 app.on('activate', () => {
-  TUILiveKitMain.open();
+  // macOS: re-create the main window when the dock icon is clicked and no
+  // windows exist. `activate` can fire BEFORE `ready` on macOS (notably on a
+  // cold launch from a DMG); openTUILiveKit() uses the `screen` module which
+  // requires `ready`, so defer when not ready yet. Only open when no window
+  // exists to avoid duplicating the window opened by the whenReady() handler.
+  const openAfterReady = () => {
+    if (BrowserWindow.getAllWindows().length === 0) {
+      TUILiveKitMain.open();
+    }
+  };
+  if (app.isReady()) {
+    openAfterReady();
+  } else {
+    app.whenReady().then(openAfterReady);
+  }
 });
 
 app.on('will-quit', () => {
