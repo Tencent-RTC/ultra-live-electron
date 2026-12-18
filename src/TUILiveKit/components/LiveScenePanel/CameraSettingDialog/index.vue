@@ -347,7 +347,11 @@ const videoResolutionList = computed<Array<{ label: string; value: string }>>(()
   const currentCamera = cameraList.value.find((item) => item.deviceId === currentCameraId.value);
   const supportedResolutions = (currentCamera as any)?.deviceProperties?.SupportedResolution;
   if (Array.isArray(supportedResolutions) && supportedResolutions.length > 0) {
-    return supportedResolutions.map((r: { width: number; height: number }) => ({
+    const sorted = [...supportedResolutions].sort((a: { width: number; height: number }, b: { width: number; height: number }) => {
+      if (b.width !== a.width) return b.width - a.width;
+      return b.height - a.height;
+    });
+    return sorted.map((r: { width: number; height: number }) => ({
       label: `${r.width}x${r.height}`,
       value: `${r.width}x${r.height}`,
     }));

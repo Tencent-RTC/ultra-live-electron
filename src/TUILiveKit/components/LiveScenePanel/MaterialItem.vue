@@ -9,6 +9,23 @@
       <span class="material-name">{{ material.name }}</span>
     </div>
     <div class="material-controls">
+      <!-- Pause/Resume control, local video file only -->
+      <div
+        v-if="material.sourceType === TRTCMediaSourceType.kVideoFile"
+        class="control-button pause-control"
+        :title="material.localVideo?.isPaused ? t('Resume') : t('Pause')"
+        @click.stop="toggleLocalVideoPaused(material)"
+      >
+        <svg-icon :icon="material.localVideo?.isPaused ? LocalVideoPlay : LocalVideoPause" />
+      </div>
+      <!-- Lock control applies to all media source types -->
+      <div
+        class="control-button lock-control"
+        :title="material.isLocked ? t('Unlock') : t('Lock')"
+        @click.stop="toggleMaterialLocked"
+      >
+        <svg-icon :icon="material.isLocked ? MaterialLocked : MaterialUnlocked" />
+      </div>
       <!-- Mirror control only for camera type -->
       <div
         class="control-button mirror-control"
@@ -54,6 +71,10 @@ import { useVideoMixerState, MediaSource } from 'tuikit-atomicx-vue3-electron';
 import SvgIcon from '../../base-component/SvgIcon.vue';
 import CameraMirror from './icons/CameraMirror.vue';
 import CameraUnMirror from './icons/CameraUnmirror.vue';
+import MaterialLocked from './icons/MaterialLocked.vue';
+import MaterialUnlocked from './icons/MaterialUnlocked.vue';
+import LocalVideoPause from './icons/LocalVideoPause.vue';
+import LocalVideoPlay from './icons/LocalVideoPlay.vue';
 import ImageIcon from './icons/ImageIcon.vue';
 import ScreenIcon from './icons/ScreenIcon.vue';
 import MoreIcon from './icons/MoreIcon.vue';
@@ -108,6 +129,12 @@ function toggleMirror() {
       : TRTCVideoMirrorType.TRTCVideoMirrorType_Enable;
   updateMediaSource(props.material, {
     mirrorType: newMirror,
+  });
+}
+
+function toggleMaterialLocked() {
+  updateMediaSource(props.material, {
+    isLocked: !props.material?.isLocked,
   });
 }
 
@@ -288,6 +315,17 @@ const handleLocalVideoSetting = (material: MediaSource) => {
   emits('localVideoSetting', material);
 };
 
+const toggleLocalVideoPaused = async (material: MediaSource) => {
+  const isCurrentlyPaused = !!material.localVideo?.isPaused;
+  const playoutVolume = material.localVideo?.playoutVolume ?? 100;
+  await updateMediaSource(material, {
+    localVideo: {
+      playoutVolume,
+      isPaused: !isCurrentlyPaused,
+    },
+  });
+};
+
 const handleOnlineVideoSetting = (material: MediaSource) => {
   emits('onlineVideoSetting', material);
 };
@@ -357,7 +395,6 @@ onBeforeUnmount(() => {
 
   &.active {
     background: rgba(92, 122, 255, 0.2);
-    border: 1px solid rgba(92, 122, 255, 0.65);
     border-radius: 8px;
   }
 
@@ -367,7 +404,7 @@ onBeforeUnmount(() => {
     justify-content: center;
     color: #d5e0f2;
     transition: all 0.2s ease;
-    margin-right: 10px;
+    margin-right: 8px;
   }
 
   .material-info {
@@ -375,7 +412,7 @@ onBeforeUnmount(() => {
     min-width: 0;
     display: flex;
     align-items: center;
-    margin-right: 10px;
+    margin-right: 8px;
     height: 20px;
 
     .material-name {
@@ -404,9 +441,6 @@ onBeforeUnmount(() => {
     color: #d5e0f2;
     cursor: pointer;
     transition: all 0.2s ease;
-    &:not(:last-child) {
-      margin-right: 8px;
-    }
     &:hover {
       background: rgba(255, 255, 255, 0.2);
     }
