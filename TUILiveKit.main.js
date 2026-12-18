@@ -1216,24 +1216,28 @@ function openTUILiveKit() {
   const winWidth = width - 40;
   const winHeight = height - 40;
 
-  if (!app.isPackaged) {
-    console.log(`${logPrefix}Added Extension: installing vue-dev tool...`);
+  // Create the window immediately. Installing vue-devtools downloads a crx from
+  // the Chrome Web Store with internal retries, which can hang for minutes on a
+  // slow/blocked network, so it must not block window creation.
+  createWindow(winWidth, winHeight);
+
+  if (!app.isPackaged && !process.env.DISABLE_DEVTOOLS_INSTALL) {
+    console.log(`${logPrefix}Added Extension: installing vue-dev tool in background...`);
     const {
       default: installExtension,
       VUEJS_DEVTOOLS,
     } = require('electron-devtools-installer');
     installExtension(VUEJS_DEVTOOLS)
       .then((name) => {
-        console.log(`${logPrefix}Added Extension:  ${name}`);
-        createWindow(winWidth, winHeight);
+        console.log(`${logPrefix}Added Extension: ${name} (available after reopening DevTools or next launch)`);
       })
       .catch((err) => {
         console.error(`${logPrefix}Added Extension failed: `, err);
-        createWindow(winWidth, winHeight);
       });
+  } else if (!app.isPackaged) {
+    console.log(`${logPrefix}DISABLE_DEVTOOLS_INSTALL is set, skip installing vue-dev tool.`);
   } else {
-    console.log(`${logPrefix}Packaged env, create window without dev-tool extension.`);
-    createWindow(winWidth, winHeight);
+    console.log(`${logPrefix}Packaged env, skip installing vue-dev tool extension.`);
   }
 }
 

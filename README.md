@@ -99,9 +99,14 @@ Windows:
 npm run pack:win64
 ```
 
-Mac:
+Mac (Intel):
 ```bash
 npm run pack:mac-x64
+```
+
+Mac (Apple Silicon):
+```bash
+npm run pack:mac-arm64
 ```
 
 ## Advanced customization

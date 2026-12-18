@@ -286,6 +286,10 @@ const demoResource = {
   More: '更多',
   'Move up': '上移',
   'Move down': '下移',
+  'Pause': '暂停',
+  'Resume': '恢复',
+  'Lock': '锁定',
+  'Unlock': '解锁',
   Delete: '删除',
   Settings: '设置',
   'Update Screen Share': '更新屏幕共享',
@@ -802,9 +806,28 @@ const demoResource = {
   'The live room has been closed': '直播间已关闭',
   'Stream closed due to content violation': '直播内容违规已被强制关播',
   'Failed to get file path, please try again': '获取文件路径失败，请重试',
+
+  'Mute failed': '静音失败',
+  'Unknown login type!': '未知的登录方式！',
+  'Please enter your password!': '请输入密码！',
 };
 
 export const resource = {
   ...liveZhCNResource,
   ...demoResource,
+
+  // Override some keys
+  'Cancel invitation': '取消邀请',
+  'Video': '视频',
+  'Failed to add local video': '添加本地视频失败',
+  'Failed to add online video': '添加在线视频失败',
+  'Add Local Video': '添加本地视频',
+  'Local Video Settings': '本地视频设置',
+  'Update': '更新',
+  'Unsupported video format, please select MOV, MP4 or MKV file': '不支持的视频格式，请选择 MOV、MP4 或 MKV 文件',
+  'Example: rtmp://... or https://...xxx.mp4': '示例：rtmp://... 或 https://...xxx.mp4',
+  'Video Settings': '视频设置',
+  'Online Video Settings': '在线视频设置',
+  'Supported formats: RTMP, HLS(.m3u8), FLV streams and HTTP/HTTPS online MOV, MP4, MKV files': '支持的格式：RTMP、HLS(.m3u8)、FLV 直播流，以及 HTTP/HTTPS 在线 MOV、MP4、MKV 文件',
+  'Host Connection': '主播连线',
 };
